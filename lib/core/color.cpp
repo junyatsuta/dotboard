@@ -1,5 +1,7 @@
 #include "color.h"
 
+DotColor backgroundColor = DotColor::BLACK;
+
 std::vector<uint8_t> dotColor2rgb(DotColor dotColor) {
     std::vector<uint8_t> rgb;
 
@@ -76,7 +78,7 @@ std::string getForegroundEscapeCode(DotColor dotColor) {
     case DotColor::WHITE:
         return "\033[38;2;255;255;255m";
     default:
-        return "\033[30m";
+        return getForegroundEscapeCode(backgroundColor);
     }
 }
 
@@ -99,10 +101,14 @@ std::string getBackgroundEscapeCode(DotColor dotColor) {
     case DotColor::WHITE:
         return "\033[48;2;255;255;255m";
     default:
-        return "\033[40m";
+        return getBackgroundEscapeCode(backgroundColor);
     }
 }
 
 std::string getResetEscapeCode() {
     return "\033[0m";
+}
+
+void setBackgroundColor(DotColor dotColor) {
+    backgroundColor = dotColor;
 }
