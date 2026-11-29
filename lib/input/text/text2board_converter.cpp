@@ -41,7 +41,7 @@ void Text2BoardConverter::convert()
                 if (glyph.bitmap[y / scale] & (1 << (16 - 1 - (x / scale)))) { // bitmapは16ビット幅固定左詰め
                     dotBoard->board[y][xOffset + x] = defaultForegroundColor;
                 } else {
-                    dotBoard->board[y][xOffset + x] = defaultBackgroundColor;
+                    dotBoard->board[y][xOffset + x] = backgroundColor;
                 }
             }
         }

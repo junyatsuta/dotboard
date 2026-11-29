@@ -9,7 +9,6 @@
 class Text2BoardConverter : public Input2BoardConverter{
 private:
     std::string inputText = "";
-    DotColor defaultBackgroundColor = DotColor::BLACK;
     DotColor defaultForegroundColor = DotColor::WHITE;
 
 public:
@@ -19,10 +18,6 @@ public:
 
     void setInputText(const std::string &inputText) {
         this->inputText = inputText;
-    }
-
-    void setDefaultBackgroundColor(DotColor defaultBackgroundColor) {
-        this->defaultBackgroundColor = defaultBackgroundColor;
     }
 
     void setDefaultForegroundColor(DotColor defaultForegroundColor) {

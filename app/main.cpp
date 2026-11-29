@@ -15,9 +15,11 @@ int main(int argc, char *argv[])
     
     std::string input_text = argv[1];
     std::unique_ptr<Text2BoardConverter> converter = std::make_unique<Text2BoardConverter>();
+    
+    setBackgroundColor(DotColor::WHITE);
+
     converter->setInputText(input_text);
     converter->setHeight(16);
-    converter->setDefaultBackgroundColor(DotColor::WHITE);
     converter->setDefaultForegroundColor(DotColor::BLACK);
 
     try{
@@ -31,6 +33,8 @@ int main(int argc, char *argv[])
 
     OutputShell outputShell(board);
     outputShell.display();
+    board->setAnimationBoard(board->width + 20);
+    outputShell.displayAnimation(100);
 
     return 0;
 }

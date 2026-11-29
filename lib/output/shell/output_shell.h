@@ -11,5 +11,8 @@ public:
 
     DotBoard *dotBoard = nullptr;
 
+    int shellHeight = 0;
+
     void display();
+    void displayAnimation(int frameTimeMs);
 };
