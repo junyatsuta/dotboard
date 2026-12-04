@@ -1,6 +1,6 @@
 include ../../config.mk
 
-SUBDIRS := text
+SUBDIRS := text image
 
 .PHONY: all clean $(SUBDIRS)
 

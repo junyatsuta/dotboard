@@ -1,16 +1,13 @@
 #include "color.h"
+#include <iostream>
 
 DotColor backgroundColor = DotColor::BLACK;
 
 std::vector<uint8_t> dotColor2rgb(DotColor dotColor) {
     std::vector<uint8_t> rgb;
-
     switch (dotColor) {
     case DotColor::BLACK:
         rgb = {0, 0, 0};
-        break;
-    case DotColor::BLUE:
-        rgb = {0, 0, 255};
         break;
     case DotColor::RED:
         rgb = {255, 0, 0};
@@ -20,6 +17,9 @@ std::vector<uint8_t> dotColor2rgb(DotColor dotColor) {
         break;
     case DotColor::YELLOW:
         rgb = {255, 255, 0};
+        break;
+    case DotColor::BLUE:
+        rgb = {0, 0, 255};
         break;
     case DotColor::MAGENTA:
         rgb = {255, 0, 255};
@@ -42,7 +42,7 @@ DotColor rgb2NearestDotColor(const std::vector<uint8_t> &rgb) {
     DotColor nearestColor = DotColor::BLACK;
     int minDistance = 256 * 256 * 3; // Maximum possible distance squared
 
-    for (int i = 0; i < NUM_DOT_COLORS; ++i) {
+    for (int i = 0; i < NUM_DOT_COLORS - 1; ++i) {//exclude NONE
         DotColor color = static_cast<DotColor>(i);
         std::vector<uint8_t> colorRgb = dotColor2rgb(color);
         int distance = 0;

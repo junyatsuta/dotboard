@@ -6,7 +6,7 @@
 
 #define NUM_DOT_COLORS 9
 
-enum class DotColor { NONE, BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE };
+enum class DotColor { BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE, NONE };
 extern DotColor backgroundColor;
 
 std::vector<uint8_t> dotColor2rgb(DotColor dotColor);
