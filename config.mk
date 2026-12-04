@@ -12,4 +12,9 @@ OBJ_DIR := $(OBJ_ROOT)/$(REL_DIR)
 CXX       := g++
 CPPFLAGS += -Wall -O2 -MMD -MP
 
+WITH_OPENCV ?= 0
+OPENCV_CFLAGS := $(shell pkg-config --cflags opencv4)
+OPENCV_LIBS := $(shell pkg-config --libs opencv4)
+
+
 .DEFAULT_GOAL := all
